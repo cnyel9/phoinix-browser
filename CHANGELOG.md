@@ -4,9 +4,59 @@ Semua perubahan penting Phoinix dicatat di file ini. Tanggal adalah tanggal
 entri disiapkan; status uji disebut apa adanya dan tidak diganti klaim
 lulus sebelum benar-benar diuji di perangkat.
 
+## 0.2.3 - belum dirilis (23 Desember 2026)
+
+Status: portable uji internal disiapkan dari temuan uji Acer atas 0.2.2,
+belum ada unduhan publik 0.2.3, **belum diuji di Acer Levi**, dan
+screenshot aplikasi belum final serta belum diterbitkan. Paketnya hanya
+portable dan belum ditandatangani (unsigned); `Phoinix-Setup.exe` belum
+ada artifact terverifikasi dan tidak dijanjikan tersedia pada versi ini.
+Phoinix yang didistribusikan saat ini dinyatakan berlisensi MPL-2.0
+sebagai fork Zephium, sama seperti versi sebelumnya; rilis publik tetap
+wajib menyertakan tautan atau cara memperoleh Source Code Form bagian
+tercakup MPL untuk versi yang diterima.
+
+Daftar di bawah adalah perbaikan yang masuk ke source. Vonis tiap poin
+menunggu uji Acer Levi, bukan klaim lulus uji perangkat.
+
+### Diperbaiki: onboarding dan konsistensi visual
+
+- Langkah "Siapkan AI" onboarding tidak lagi bertumpuk: kartu AI gratis,
+  pilihan akun OpenCode yang sudah ada, pilihan terpisah anonim, tombol
+  Siapkan AI gratis, dan Server kustom tersusun berurutan, terbaca, dan
+  bisa dijangkau scroll pada 1366x768 termasuk skala DPI 125% dan 150%.
+  Langkah Import juga tidak lagi memotong pilihan mesin pencari.
+- Radius diseragamkan mengikuti satu token: halaman web, sidebar, kartu
+  onboarding, Pengaturan, panel Ask AI, pemilih model, dialog, input,
+  tombol, dan ring fokus tidak lagi campur antara sudut kotak dan sudut
+  membulat. Radius konten native Windows disamakan dengan token CSS-nya.
+- Titlebar disejajarkan: Jelajah/Work, ikon kiri atas, pencarian, dan
+  kontrol jendela Windows duduk pada band 32px yang sama dan tidak
+  bergeser antar-keadaan expanded, rail, hidden, Pengaturan, dan
+  fullscreen.
+
+### Diperbaiki: Pengaturan dan AI
+
+- Navigasi Pengaturan tampil utuh: membuka Pengaturan dari sidebar rail
+  atau hidden tidak lagi memotong label jadi 1 sampai 2 huruf, pencarian
+  Pengaturan utuh, dan konten tidak tertimpa. Pada jendela sempit
+  navigasi menyusut jadi rail ikon yang jelas, bukan terpotong.
+- AI gratis menghormati model aktif OpenCode: urutan fallback mengikuti
+  nilai aktif provider dan model event yang sedang berjalan, bukan lagi
+  memaksa satu model lalu berjalan alfabetis sampai jatah percobaan
+  habis. Pilihan akun yang sudah ada dan pilihan terpisah anonim jelas
+  di onboarding, ganti mode akun membersihkan daftar model dan cooldown
+  akun lama, dan cooldown panjang dari provider dibatasi sebagai gate
+  lokal per model supaya tidak mengunci semua AI. Prompt gratis yang
+  benar-benar menjawab tetap menunggu uji Acer, belum diklaim sukses.
+- Ask AI tidak lagi bisa melewati countdown retry lewat tombol Kirim
+  atau Enter, dan teks cooldown menyebut model mana yang menunggu dan
+  model cadangan mana yang bisa menjawab.
+
 ## 0.2.2 - belum dirilis (23 Desember 2026)
 
-Status: sedang disiapkan, belum ada artifact atau unduhan publik 0.2.2,
+Status: tidak dirilis ke publik dan persiapannya dilanjutkan ke 0.2.3,
+belum ada artifact atau unduhan publik 0.2.2,
 **belum diuji di Acer Levi**, dan screenshot aplikasi belum diterbitkan.
 Paket yang pernah dibuat sejauh ini hanya portable untuk uji internal;
 `Phoinix-Setup.exe` belum ada artifact terverifikasi dan tidak dijanjikan

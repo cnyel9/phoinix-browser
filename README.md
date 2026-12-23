@@ -20,7 +20,9 @@
 
 Phoinix dirancang untuk penggunaan harian di Windows: tab yang rapi, halaman yang tetap kompatibel, dan alat AI yang bisa langsung dipakai gratis atau memakai API pilihan pengguna sendiri. Antarmukanya memakai Bahasa Indonesia secara bawaan, dengan Bahasa Inggris sebagai pilihan kedua, dan logo Phi Sky Wing sebagai identitasnya.
 
-> **Versi 0.2.2 sedang disiapkan, belum dirilis.** Belum ada paket unduhan 0.2.2 di repo ini dan build ini **belum diuji di Acer Levi**. Paket yang pernah dibuat sejauh ini hanya portable untuk uji internal; `Phoinix-Setup.exe` belum ada artifact-nya dan tidak dijanjikan tersedia. Belum ada screenshot aplikasi yang diterbitkan; daftar wajibnya ada di [`docs/screenshots/README.md`](docs/screenshots/README.md).
+> **Versi 0.2.3 sedang disiapkan, belum dirilis.** Belum ada paket unduhan 0.2.3 di repo ini dan build ini **belum diuji di Acer Levi**. Paket yang pernah dibuat sejauh ini hanya portable untuk uji internal dan belum ditandatangani (unsigned); `Phoinix-Setup.exe` belum ada artifact-nya dan tidak dijanjikan tersedia. Screenshot aplikasi belum final dan belum diterbitkan; daftar wajibnya ada di [`docs/screenshots/README.md`](docs/screenshots/README.md).
+
+Perbaikan yang masuk di 0.2.3: onboarding yang lebih rapi, radius komponen yang konsisten, titlebar yang sejajar, navigasi Pengaturan yang tampil utuh, dan perapihan jalur AI existing beserta penanganan event-nya. Itu perbaikan yang masuk ke source, bukan klaim sudah lulus uji perangkat; vonisnya menunggu uji Acer Levi. Detailnya di [CHANGELOG.md](CHANGELOG.md).
 
 ## Fitur
 
@@ -60,7 +62,7 @@ Phoinix tidak menyediakan API key dan tidak menjalankan layanan AI sendiri. Prom
 
 ## Unduh
 
-Belum ada unduhan publik di repo ini, termasuk untuk 0.2.2. Bentuk paket yang pernah dibuat untuk uji internal:
+Belum ada unduhan publik di repo ini, termasuk untuk 0.2.3. Bentuk paket yang pernah dibuat untuk uji internal:
 
 - **Phoinix-Portable.zip** untuk menjalankan Phoinix tanpa instalasi. Profil dan data AI gratis hasil unduhan tersimpan di folder `Data` di dalam folder portable, terpisah dari mode instalasi; penanda `phoinix-portable.json` jangan dihapus. Jangan hapus folder `Data` bila AI gratis hasil unduhan ingin tetap siap pakai. Paket portable membutuhkan Microsoft Edge WebView2 Runtime yang sudah terpasang; paket ini tidak memasangnya.
 - **SHA256SUMS** untuk memeriksa integritas paket sebelum dijalankan.
