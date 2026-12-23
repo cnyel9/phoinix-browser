@@ -1,26 +1,83 @@
 Phoinix
 =======
 
-Phoinix is an independent fork of Zephium, based on the Zephium source
-code at commit ce4a2e38f6b5414f2fa76ecd7bde0b642957166f
+Phoinix, by Levv ("Oleh Levv"), is an independent fork of Zephium, based
+on the Zephium source code at commit
+ce4a2e38f6b5414f2fa76ecd7bde0b642957166f
 (https://github.com/zephium-browser/Zephium).
 
-Zephium and Phoinix are distributed under the Mozilla Public License
-2.0. The full license text is in the LICENSE file shipped with this
-distribution (licenses/LICENSE.txt in the installer and portable zip).
+License of Phoinix as currently distributed
+--------------------------------------------
+
+Phoinix as currently distributed is declared under the Mozilla Public
+License 2.0 (MPL-2.0), consistent with the LICENSE file shipped with this
+distribution (licenses/LICENSE.txt in the portable zip) and with the
+workspace package metadata. No separate proprietary claim over parts of
+Phoinix is made in this notice.
+
+Under MPL-2.0, a recipient of a Phoinix executable is entitled to obtain
+the Source Code Form of the Covered Software for the version received,
+as provided by MPL-2.0. A private source repository or a showcase
+repository without source does not remove that obligation; a public
+release must include a link or other means to obtain the corresponding
+source before the executable is distributed to the public.
 
 Phoinix keeps Work, MCP (off by default), and Tasks, rebranded for
-Windows, with AI/Work pointed at a user-configured OpenAI-compatible
-preset and the user's own API key. No local AI preset is bundled.
-Zephium Cloud, accounts, and billing are removed. The Phoinix updater
-is fail-closed until a signed manifest endpoint and public key are
-configured for a release.
+Windows. Ask AI and Work can use the free OpenCode models described
+below, or a user-configured OpenAI-compatible preset with the user's own
+API key. No local AI preset is bundled. Zephium Cloud, accounts, and
+billing are removed. The Phoinix updater is fail-closed until a signed
+manifest endpoint and public key are configured for a release.
 
 Zephium and its logo are trademarks of their respective owner. Phoinix
 is not affiliated with, sponsored by, or endorsed by Zephium. The
-Phoinix name and logo are its own.
+Phoinix name and logo are its own; the code license is not a trademark
+license.
 
 Third-party components bundled with Phoinix keep their own licenses;
-see THIRD_PARTY_NOTICES.txt. The bundled blocker seed data keeps its
-CC-BY-SA-3.0 / GPL-3.0 notices under licenses/blocker/ in the installer
-and alongside this file in the portable zip.
+see THIRD_PARTY_NOTICES.txt (licenses/THIRD_PARTY_NOTICES.txt in the
+portable zip). The bundled blocker seed data keeps its CC-BY-SA-3.0 /
+GPL-3.0 notices under licenses/blocker/ in the portable zip.
+
+OpenCode (not bundled; optional free-AI setup)
+----------------------------------------------
+
+OpenCode is NOT bundled inside the Phoinix package. When the user runs
+the one-click "Siapkan AI gratis" (set up free AI) action, Phoinix
+either reuses a compatible OpenCode already installed on the PC
+(version 2.4.2 up to before 3.0, found on PATH or in
+%USERPROFILE%\.opencode\bin; existing OpenCode auth is not read or
+copied, and Phoinix runs it with an isolated configuration), or
+downloads the pinned official OpenCode 2.6.7 Windows x64 archive
+(131273528 bytes, 125.2 MiB, about 131 MB) from
+https://opencode.ai/files/bin/2.6.7/ and verifies its size and SHA-256
+before use. A downloaded binary also gets a NOTICE-OpenCode.txt beside
+it recording its source URL and checksum. The free models are provided
+by OpenCode; their quota can run out and the model list can change.
+
+OpenCode is licensed under the MIT License. Its complete license text
+is reproduced below so it ships with Phoinix whether the binary is
+downloaded by Phoinix or an existing install is reused. OpenCode source:
+https://github.com/anomalyco/opencode
+
+MIT License
+
+Copyright (c) 2025 opencode
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

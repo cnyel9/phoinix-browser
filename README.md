@@ -20,7 +20,7 @@
 
 Phoinix dirancang untuk penggunaan harian di Windows: tab yang rapi, halaman yang tetap kompatibel, dan alat AI yang bisa langsung dipakai gratis atau memakai API pilihan pengguna sendiri. Antarmukanya memakai Bahasa Indonesia secara bawaan, dengan Bahasa Inggris sebagai pilihan kedua, dan logo Phi Sky Wing sebagai identitasnya.
 
-> Versi 0.2.1 sedang disiapkan. Paket unduhan dan screenshot aplikasi akan diterbitkan di repo ini setelah build portable selesai diuji. Belum ada screenshot final yang diterbitkan.
+> **Versi 0.2.2 sedang disiapkan, belum dirilis.** Belum ada paket unduhan 0.2.2 di repo ini dan build ini **belum diuji di Acer Levi**. Paket yang pernah dibuat sejauh ini hanya portable untuk uji internal; `Phoinix-Setup.exe` belum ada artifact-nya dan tidak dijanjikan tersedia. Belum ada screenshot aplikasi yang diterbitkan; daftar wajibnya ada di [`docs/screenshots/README.md`](docs/screenshots/README.md).
 
 ## Fitur
 
@@ -52,30 +52,31 @@ Phoinix dirancang untuk penggunaan harian di Windows: tab yang rapi, halaman yan
 
 ## AI gratis dan API sendiri
 
-Satu klik **Siapkan AI gratis** mengaktifkan Ask AI dan Work tanpa API key dan tanpa base URL. Saat pertama kali disiapkan, Phoinix mengunduh OpenCode resmi versi 2.6.7 sekali, sekitar 125 MB, ke folder `Data` pada paket portable atau folder AppData pada instalasi, lalu memverifikasi SHA256-nya sebelum dipakai. Model gratisnya disediakan oleh OpenCode: kuotanya bisa habis dan daftar modelnya bisa berubah sewaktu-waktu, jadi ini bukan gratis tanpa batas. Binary OpenCode tidak dibundel di dalam paket Phoinix; ia baru diunduh saat penyiapan itu, dari rilis resmi OpenCode, dan berlisensi MIT.
+Satu klik **Siapkan AI gratis** mengaktifkan Ask AI dan Work tanpa API key dan tanpa base URL. Phoinix lebih dulu mencari OpenCode yang sudah ada di PC (dari `PATH` atau `%USERPROFILE%\.opencode\bin`); bila versinya cocok (2.4.2 sampai sebelum 3.0) dan penemuan model gratisnya berhasil, binary itu dipakai apa adanya tanpa unduhan besar, auth OpenCode yang sudah ada tidak dibaca atau disalin, dan konfigurasinya terisolasi milik Phoinix. Bila tidak ada yang cocok, Phoinix mengunduh OpenCode resmi versi 2.6.7 sekali ke folder `Data` pada paket portable atau folder AppData pada mode instalasi. Arsipnya 131.273.528 byte, yaitu **125,2 MiB (sekitar 131 MB)**, dan ukuran serta SHA-256-nya diverifikasi sebelum dipakai. Model gratisnya disediakan oleh OpenCode: kuotanya bisa habis dan daftar modelnya bisa berubah sewaktu-waktu, jadi ini bukan gratis tanpa batas. Binary OpenCode tidak dibundel di dalam paket Phoinix dan berlisensi MIT; teks MIT lengkapnya ada di [NOTICE](NOTICE).
 
 Phoinix tidak mengunci pengguna ke satu provider. Sebagai opsi lanjutan, buat preset custom API dengan nama bebas, masukkan base URL dan API key milikmu, lalu pilih model dari endpoint tersebut atau ketik nama modelnya secara manual.
 
-Phoinix tidak menyediakan API key dan tidak menjalankan layanan AI sendiri. Prompt serta konteks yang dikirim ke Ask AI atau Work diteruskan ke layanan model yang sedang aktif, baik model gratis OpenCode maupun endpoint pilihan pengguna.
+Phoinix tidak menyediakan API key dan tidak menjalankan layanan AI sendiri. Prompt Ask AI/Work beserta konteks yang dilampirkan fitur, misalnya isi halaman, potongan file dari folder yang diizinkan, lampiran, atau transkrip suara, diteruskan ke layanan model yang sedang aktif, baik model gratis OpenCode maupun endpoint pilihan pengguna. Retensi dan pemrosesan di sisi penyedia mengikuti ketentuan penyedia itu; jangan kirim rahasia yang tidak perlu. Binary OpenCode berjalan lokal sebagai pengguna Windows kamu.
 
 ## Unduh
 
-Paket resmi yang disiapkan:
+Belum ada unduhan publik di repo ini, termasuk untuk 0.2.2. Bentuk paket yang pernah dibuat untuk uji internal:
 
-- **Phoinix-Portable.zip** untuk menjalankan Phoinix tanpa instalasi. Profil dan data AI gratis tersimpan di folder `Data` di dalam folder portable, terpisah dari instalasi utama; penanda `phoinix-portable.json` jangan dihapus. Jangan hapus folder `Data` bila AI gratis ingin tetap siap pakai. Paket portable membutuhkan Microsoft Edge WebView2 Runtime yang sudah terpasang.
-- **Phoinix-Setup.exe** untuk instalasi Windows, lengkap dengan shortcut dan uninstaller. Bila WebView2 Runtime belum ada, installer mengunduh bootstrapper resmi Microsoft saat pemasangan.
+- **Phoinix-Portable.zip** untuk menjalankan Phoinix tanpa instalasi. Profil dan data AI gratis hasil unduhan tersimpan di folder `Data` di dalam folder portable, terpisah dari mode instalasi; penanda `phoinix-portable.json` jangan dihapus. Jangan hapus folder `Data` bila AI gratis hasil unduhan ingin tetap siap pakai. Paket portable membutuhkan Microsoft Edge WebView2 Runtime yang sudah terpasang; paket ini tidak memasangnya.
 - **SHA256SUMS** untuk memeriksa integritas paket sebelum dijalankan.
 
-Build awal belum ditandatangani secara digital (unsigned), sehingga Windows SmartScreen mungkin menampilkan peringatan pada saat pertama dijalankan. Cocokkan unduhan dengan `SHA256SUMS` dari paket yang sama sebelum menjalankannya.
+`Phoinix-Setup.exe` belum ada artifact terverifikasi, jadi installer tidak dijanjikan tersedia sampai benar-benar dibangun dan diuji.
+
+Build uji belum ditandatangani secara digital (unsigned), sehingga Windows SmartScreen mungkin menampilkan peringatan dan dapat memeriksa reputasi file ke layanan Microsoft. Cocokkan unduhan dengan `SHA256SUMS` dari paket yang sama sebelum menjalankannya; checksum memeriksa file tidak berubah dari paket itu, bukan bukti siapa penerbitnya.
 
 ## Privasi
 
-- Tidak ada akun Phoinix.
-- Tidak ada telemetri produk.
-- Tidak ada laporan crash yang dikirim otomatis.
-- AI gratis memakai model dari OpenCode; kuota bisa habis dan daftar model bisa berubah.
-- API key custom hanya dipakai untuk endpoint yang dipilih pengguna.
-- Akses folder dan MCP hanya berjalan setelah diaktifkan pengguna.
+- Tidak ada akun Phoinix, telemetri produk, atau laporan crash yang dikirim otomatis. Itu bukan berarti tanpa lalu lintas jaringan: situs yang dikunjungi, mesin pencari, toko ekstensi, pembaruan daftar blocker, layanan model yang aktif, dan server MCP yang diaktifkan tetap berkomunikasi ke layanannya masing-masing.
+- Prompt dan konteks Ask AI/Work diteruskan ke layanan model yang aktif, model gratis OpenCode atau endpoint custom pilihan pengguna, di bawah ketentuan penyedia itu. Kuota model gratis bisa habis dan daftar modelnya bisa berubah.
+- API key custom hanya dipakai untuk endpoint yang dipilih pengguna; perlakukan seperti kata sandi.
+- Akses folder Work hanya untuk folder yang diizinkan pengguna. Server MCP stdio mati secara bawaan dan tidak disandbox Phoinix: program lokal yang diatur pengguna berjalan sebagai pengguna Windows itu, dapat mengakses file dan jaringan sejauh akun tersebut, dan menerima data yang dikirim alat MCP kepadanya. Izin folder membatasi alat Phoinix sendiri, bukan proses server MCP.
+- WebView2 adalah komponen Microsoft; perilaku diagnostiknya mengikuti pengaturan Windows dan Microsoft Edge pengguna, di luar kendali Phoinix. SmartScreen dapat memeriksa build unsigned ke layanan reputasi Microsoft.
+- Data profil lokal bukan brankas terhadap proses lain yang berjalan sebagai pengguna Windows yang sama.
 
 ## Kebutuhan sistem
 
@@ -89,4 +90,4 @@ Lihat [CHANGELOG.md](CHANGELOG.md).
 
 ## Lisensi
 
-Phoinix Oleh Levv, dengan logo Phi Sky Wing. Komponen yang tercakup Mozilla Public License 2.0 tetap tunduk pada lisensi tersebut. OpenCode tidak dibundel di dalam paket Phoinix; bila AI gratis disiapkan, binary resminya diunduh sekali, berlisensi MIT, dan notice-nya ditulis di folder data. Lihat [LICENSE](LICENSE) dan [NOTICE](NOTICE) untuk pemberitahuan lisensi yang berlaku.
+Phoinix Oleh Levv, dengan logo Phi Sky Wing, adalah fork independen dari Zephium. Untuk distribusi saat ini Phoinix dinyatakan berlisensi **Mozilla Public License 2.0 (MPL-2.0)**; tidak ada klaim proprietary terpisah atas bagian Phoinix dalam dokumen ini. Repo ini adalah etalase (README, changelog, logo, dan nanti screenshot/unduhan), bukan repo source, dan ketiadaan source di sini tidak menghapus hak penerima binary atas Source Code Form bagian tercakup MPL untuk versi yang ia terima. Karena itu rilis publik harus menyertakan tautan atau cara memperoleh source yang sesuai versinya sebelum binary dibagikan ke publik. Nama dan logo Phoinix serta Zephium adalah merek pemiliknya masing-masing; lisensi kode bukan lisensi merek. OpenCode tidak dibundel di dalam paket Phoinix; bila AI gratis disiapkan dan binary-nya diunduh, teks lisensi MIT lengkap OpenCode ada di [NOTICE](NOTICE). Lihat [LICENSE](LICENSE) dan [NOTICE](NOTICE).
